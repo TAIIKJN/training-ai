@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  // Base
+  id        String   @id @default(uuid())
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Data
+  name         String
+  status       UserStatus @default(Alive)
+  species      String
+  gender       String
+  LastLocation String
+  image        String
+
+  // Relation
+  movieId String? @db.VarChar(30)
+  movie   Movie?  @relation(fields: [movieId], references: [id])
+}
+
+model Movie {
+  // Base
+  id        String   @id @default(uuid())
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Data
+  nameTh String
+  nameEn String
+
+  // Relation
+  user User[]
+}
+
+enum UserStatus {
+  Alive
+  Dead
+  Unknown
+}
